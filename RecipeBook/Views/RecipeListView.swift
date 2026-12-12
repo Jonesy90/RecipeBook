@@ -13,6 +13,8 @@ struct RecipeListView: View {
     
     @Query(sort: \Recipe.createdAt, order: .forward) private var recipes: [Recipe]
     
+    @State var isShowingAddNewRecipeForm = false
+    
     var body: some View {
         NavigationStack {
             List {
@@ -26,9 +28,12 @@ struct RecipeListView: View {
             .navigationDestination(for: Recipe.self) { recipe in
                 RecipeDetailView(recipe: recipe)
             }
+            .sheet(isPresented: $isShowingAddNewRecipeForm, content: {
+                AddRecipeView()
+            })
             .toolbar {
                 Button {
-                    modelContext.insert(Recipe.example)
+                    isShowingAddNewRecipeForm.toggle()
                 } label: {
                     Label("Add Recipe", systemImage: "plus")
                 }
