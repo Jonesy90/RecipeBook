@@ -25,11 +25,14 @@ class Recipe {
     /// The 'cascade' parameter specifies that if the parent object (in this case it is Recipe), all related Ingrediants objects in this relationship will also be deleted automatically.
     @Relationship(deleteRule: .cascade) var ingediants: [Ingrediants] = []
     
-    init(title: String, category: String, steps: String, createdAt: Date, photo: Data? = nil) {
+    init(title: String, category: String, steps: String, createdAt: Date, photo: Data? = nil, ingrediants: [Ingrediants]) {
         self.title = title
         self.category = category
         self.steps = steps
         self.createdAt = createdAt
         self.photo = photo
+        self.ingediants = ingrediants
     }
+    
+    static let example = Recipe(title: "Recipe 01", category: "Italian", steps: "Cook then eat the food", createdAt: Date.now, ingrediants: [Ingrediants(name: "Milk", quanity: 2, unit: "cups")])
 }
