@@ -23,6 +23,12 @@ struct RecipeListView: View {
                         Text(recipe.title)
                     }
                 }
+                .onDelete { indexSet in
+                    for index in indexSet {
+                        let recipe = recipes[index]
+                        modelContext.delete(recipe)
+                    }
+                }
             }
             .navigationTitle("Recipe List")
             .navigationDestination(for: Recipe.self) { recipe in
