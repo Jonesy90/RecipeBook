@@ -12,6 +12,8 @@ struct AddRecipeView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
     
+    var foodCategories = [String]()
+    
     @State private var title = String()
     @State private var category = String()
     @State private var steps = String()
@@ -31,15 +33,20 @@ struct AddRecipeView: View {
                 
                 Section("Category") {
                     //TODO: Setup as a PickerView
+                    List {
+                        
+                    }
+                    
                 }
                 
                 Section("Steps") {
                     //TODO: Setup as a multi-line Textfield.
+                    TextEditor(text: $steps)
                 }
                 
                 Section("Ingrediants") {
                     List {
-                        ForEach(ingrediants) { ingrediant in
+                        ForEach(ingrediants, id: \.self) { ingrediant in
                             HStack {
                                 Text(ingrediant.name)
                                 Spacer()
@@ -64,6 +71,8 @@ struct AddRecipeView: View {
                     Button(role: .confirm) {
                         let newRecipe = Recipe(title: title, category: category, steps: steps, createdAt: Date.now, ingrediants: ingrediants)
                         modelContext.insert(newRecipe)
+                        
+                        dismiss()
                     }
                     .disabled(title.isEmpty)
                 }
