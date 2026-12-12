@@ -16,6 +16,12 @@ struct AddRecipeView: View {
     @State private var category = String()
     @State private var steps = String()
     
+    @State private var ingrediantName = String()
+    @State private var ingrediantQuanity = Double()
+    @State private var ingrediantUnit = String()
+    
+    @State private var ingrediants = [Ingrediants]()
+    
     var body: some View {
         NavigationStack {
             Form {
@@ -32,14 +38,31 @@ struct AddRecipeView: View {
                 }
                 
                 Section("Ingrediants") {
-                    //TODO: Add an ingredients section with rows for quantity, unit, and name, plus an "Add Ingredient" button
+                    List {
+                        ForEach(ingrediants) { ingrediant in
+                            HStack {
+                                Text(ingrediant.name)
+                                Spacer()
+                                Text(String(ingrediant.quanity))
+                                Text(ingrediant.unit)
+                            }
+                        }
+                        
+                        Button {
+                            let newIngrediant = Ingrediants(name: "Test", quanity: 2, unit: "cups")
+                            ingrediants.append(newIngrediant)
+                        } label: {
+                            Label("Add", systemImage: "plus")
+                        }
+
+                    }
                 }
             }
             .navigationTitle("Add New Recipe")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) {
-                        let newRecipe = Recipe(title: title, category: category, steps: steps, createdAt: Date.now, ingrediants: [])
+                        let newRecipe = Recipe(title: title, category: category, steps: steps, createdAt: Date.now, ingrediants: ingrediants)
                         modelContext.insert(newRecipe)
                     }
                     .disabled(title.isEmpty)
