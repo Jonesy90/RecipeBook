@@ -104,8 +104,12 @@ struct AddRecipeView: View {
     }
 }
 
+/// Extension on Double.
+/// Adds a new read-only property called 'clean' for all Double values.
+/// Returns a String without any trailing ".0". Turning the number into a Integer, while leaving non-integers alone.
 extension Double {
     var clean: String {
+        /// truncatingRemainder computes the fractional part of the Double.
         truncatingRemainder(dividingBy: 1) == 0 ? String(format: "%.0f", self) : String(self)
     }
 }
