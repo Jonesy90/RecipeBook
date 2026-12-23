@@ -38,7 +38,6 @@ struct AddRecipeView: View {
                 
                 Section("Steps") {
                     //TODO: Setup as a multi-line Textfield.
-                    TextEditor(text: $steps)
                 }
                 
                 Section("Ingrediants") {
@@ -73,7 +72,15 @@ struct AddRecipeView: View {
                             .pickerStyle(.menu)
                         }
                         
+                        Spacer()
+                        
                         Button {
+                            let newIngredient = Ingrediants(name: ingrediantName, quanity: ingrediantQuanity, unit: ingrediantUnit)
+                            ingrediants.append(newIngredient)
+                            
+                            ingrediantName = ""
+                            ingrediantQuanity = 0
+                            ingrediantUnit = ""
                             
                         } label: {
                             Label("Add Ingredient", systemImage: "plus.circle.fill")
