@@ -51,6 +51,9 @@ struct AddRecipeView: View {
                                     .foregroundStyle(.secondary)
                             }
                         }
+                        .onDelete { indexSet in
+                            ingrediants.remove(atOffsets: indexSet)
+                        }
                     } else {
                         Text("No Ingrediants Yet").foregroundStyle(.secondary)
                     }
