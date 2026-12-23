@@ -33,9 +33,6 @@ struct AddRecipeView: View {
                 
                 Section("Category") {
                     //TODO: Setup as a PickerView
-                    List {
-                        
-                    }
                     
                 }
                 
@@ -45,23 +42,43 @@ struct AddRecipeView: View {
                 }
                 
                 Section("Ingrediants") {
-                    List {
+                    if !ingrediants.isEmpty {
                         ForEach(ingrediants, id: \.self) { ingrediant in
                             HStack {
                                 Text(ingrediant.name)
                                 Spacer()
-                                Text(String(ingrediant.quanity))
+                                Text(ingrediant.quanity.clean)
                                 Text(ingrediant.unit)
+                                    .foregroundStyle(.secondary)
                             }
+                        }
+                    } else {
+                        Text("No Ingrediants Yet").foregroundStyle(.secondary)
+                    }
+                    
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Add Ingredient")
+                            .font(.headline)
+                        
+                        TextField("Name:", text: $ingrediantName)
+                        HStack {
+                            TextField("Quantity", value: $ingrediantQuanity, format: .number)
+                                .keyboardType(.decimalPad)
+                            
+                            Picker("Unit", selection: $ingrediantUnit) {
+                                ForEach(["g", "kg", "ml", "l", "tsp", "tbsp", "cup", "pcs"], id: \.self) { unit in
+                                    Text(unit).tag(unit)
+                                }
+                            }
+                            .pickerStyle(.menu)
                         }
                         
                         Button {
-                            let newIngrediant = Ingrediants(name: "Test", quanity: 2, unit: "cups")
-                            ingrediants.append(newIngrediant)
+                            
                         } label: {
-                            Label("Add", systemImage: "plus")
+                            Label("Add Ingredient", systemImage: "plus.circle.fill")
                         }
-
+                        .disabled(ingrediantName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
                 }
             }
@@ -84,6 +101,12 @@ struct AddRecipeView: View {
                 }
             }
         }
+    }
+}
+
+extension Double {
+    var clean: String {
+        truncatingRemainder(dividingBy: 1) == 0 ? String(format: "%.0f", self) : String(self)
     }
 }
 
