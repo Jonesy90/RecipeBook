@@ -54,6 +54,9 @@ struct AddRecipeView: View {
                         .onDelete { indexSet in
                             ingrediants.remove(atOffsets: indexSet)
                         }
+                        .onMove { sourceOffset, destinationOffset in
+                            ingrediants.move(fromOffsets: sourceOffset, toOffset: destinationOffset)
+                        }
                     } else {
                         Text("No Ingrediants Yet").foregroundStyle(.secondary)
                     }
@@ -102,6 +105,10 @@ struct AddRecipeView: View {
                         dismiss()
                     }
                     .disabled(title.isEmpty)
+                }
+                
+                ToolbarItem(placement: .navigation) {
+                    EditButton()
                 }
                 
                 ToolbarItem(placement: .cancellationAction) {
