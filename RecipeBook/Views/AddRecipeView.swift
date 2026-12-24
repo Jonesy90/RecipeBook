@@ -32,7 +32,11 @@ struct AddRecipeView: View {
                 }
                 
                 Section("Category") {
-                    //TODO: Setup as a PickerView
+                    Picker("Category", selection: $category) {
+                        ForEach(["Breakfast", "Lunch", "Dinner", "Snack"], id: \.self) { cat in
+                            Text(cat).tag(cat)
+                        }
+                    }
                     
                 }
                 
