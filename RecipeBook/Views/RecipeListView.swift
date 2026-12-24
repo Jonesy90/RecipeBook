@@ -9,6 +9,7 @@ import SwiftUI
 import SwiftData
 
 struct RecipeThumbnailImageView: View {
+    /// Build the thumbnail as a **reusable view** you can use in more than one place
     let photo: Data?
     
     var body: some View {
@@ -38,7 +39,6 @@ struct RecipeListView: View {
     
     var body: some View {
         NavigationStack {
-            // TODO: Build the thumbnail as a **reusable view** you can use in more than one place
             List {
                 ForEach(recipes) { recipe in
                     NavigationLink(value: recipe) {
