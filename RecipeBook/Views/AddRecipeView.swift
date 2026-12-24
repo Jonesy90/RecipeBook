@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import PhotosUI
 
 struct AddRecipeView: View {
     @Environment(\.dismiss) var dismiss
@@ -14,9 +15,14 @@ struct AddRecipeView: View {
     
     var foodCategories = [String]()
     
+    var photo: Data?
+    
     @State private var title = String()
     @State private var category = String()
     @State private var steps = String()
+    @State private var recipePhotoItem: PhotosPickerItem?
+    @State private var recipeData: Data?
+    @State private var recipeImage: Image?
     
     @State private var ingrediantName = String()
     @State private var ingrediantQuanity = Double()
@@ -33,6 +39,24 @@ struct AddRecipeView: View {
                 
                 Section("Photo") {
                     // TODO: Add a photo section to the Add Recipe form with a picker button and a preview.
+                    VStack {
+                        PhotosPicker("Recipe Photo", selection: $recipePhotoItem, matching: .images)
+                        recipeImage?
+                            .resizable()
+                            .scaledToFit()
+                    }
+                        .onChange(of: recipePhotoItem) {
+                            Task {
+                                if let data = try? await recipePhotoItem?.loadTransferable(type: Data.self) {
+                                    recipeData = data
+                                    if let uiImage = UIImage(data: data) {
+                                        recipeImage = Image(uiImage: uiImage)
+                                    }
+                                } else {
+                                    print("Failed ot load image data.")
+                                }
+                            }
+                        }
                 }
                 
                 Section("Category") {
@@ -93,7 +117,6 @@ struct AddRecipeView: View {
                         Spacer()
                         
                         Button {
-                            // TODO: Store the chosen photo's data in the recipe on Save.
                             let newIngredient = Ingrediants(name: ingrediantName, quanity: ingrediantQuanity, unit: ingrediantUnit)
                             ingrediants.append(newIngredient)
                             
@@ -112,7 +135,15 @@ struct AddRecipeView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) {
-                        let newRecipe = Recipe(title: title, category: category, steps: steps, createdAt: Date.now, ingrediants: ingrediants)
+                        // TODO: Store the chosen photo's data in the recipe on Save.
+                        let newRecipe = Recipe(
+                            title: title,
+                            category: category,
+                            steps: steps,
+                            createdAt: Date.now,
+                            photo: recipeData,
+                            ingrediants: ingrediants
+                        )
                         modelContext.insert(newRecipe)
                         
                         dismiss()
