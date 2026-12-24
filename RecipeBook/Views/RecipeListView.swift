@@ -8,6 +8,27 @@
 import SwiftUI
 import SwiftData
 
+struct RecipeThumbnailImageView: View {
+    let photo: Data?
+    
+    var body: some View {
+        /// It unwraps the optional data first, then tries to build an image from it. If either step fails, you get the placeholder.
+        if let photo, let uiImage = UIImage(data: photo) {
+            Image(uiImage: uiImage)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 104, height: 70)
+                .clipShape(.capsule)
+        } else {
+            Image(systemName: "fork.knife")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 104, height: 70)
+                .clipShape(.capsule)
+        }
+    }
+}
+
 struct RecipeListView: View {
     @Environment(\.modelContext) var modelContext
     
@@ -17,12 +38,15 @@ struct RecipeListView: View {
     
     var body: some View {
         NavigationStack {
-            // TODO: Show a thumbnail in each list row, with a placeholder icon when there's no photo.
             // TODO: Build the thumbnail as a **reusable view** you can use in more than one place
             List {
                 ForEach(recipes) { recipe in
                     NavigationLink(value: recipe) {
-                        Text(recipe.title)
+                        HStack {
+                            RecipeThumbnailImageView(photo: recipe.photo)
+                            Text(recipe.title)
+                                .font(.headline)
+                        }
                     }
                 }
                 .onDelete { indexSet in
