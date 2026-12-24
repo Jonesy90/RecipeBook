@@ -9,12 +9,16 @@ import SwiftUI
 import SwiftData
 
 struct RecipeDetailView: View {
-    var recipe: Recipe
+    @Bindable var recipe: Recipe
     
     var body: some View {
         List {
             Section("Category") {
-                Text(recipe.category)
+                Picker(recipe.category, selection: $recipe.category) {
+                    ForEach(categories, id: \.self) { cat in
+                        Text(cat).tag(cat)
+                    }
+                }
             }
             
             Section("Ingredients") {
@@ -33,9 +37,10 @@ struct RecipeDetailView: View {
             }
             
             Section("Steps") {
-                Text(recipe.steps)
+                TextEditor(text: $recipe.steps)
             }
         }
+        .navigationTitle(recipe.title)
     }
 }
 
