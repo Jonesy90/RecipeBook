@@ -31,16 +31,25 @@ struct RecipeThumbnailImageView: View {
 }
 
 struct RecipeListView: View {
+    // TODO: Add a search bar that filters by title as you type
+    // TODO: Add a category filter (including an "All" option)
+    // TODO: Move your category list into **one shared place**, since it's now used in two places
+    
     @Environment(\.modelContext) var modelContext
     
-    @Query(sort: \Recipe.createdAt, order: .forward) private var recipes: [Recipe]
-    
     @State var isShowingAddNewRecipeForm = false
+    @State private var searchableText = ""
+    
+    @Query(sort: \Recipe.createdAt, order: .forward) private var recipes: [Recipe]
     
     var body: some View {
         NavigationStack {
             List {
-                ForEach(recipes) { recipe in
+                /// Filter applied to the recipes dataset.
+                /// Is applied when searchableText is empty or contains whats in the searchableText property.
+                ForEach(recipes.filter { recipe in
+                    searchableText.isEmpty || recipe.title.localizedStandardContains(searchableText)
+                }) { recipe in
                     NavigationLink(value: recipe) {
                         HStack {
                             RecipeThumbnailImageView(photo: recipe.photo)
@@ -70,6 +79,7 @@ struct RecipeListView: View {
                     Label("Add Recipe", systemImage: "plus")
                 }
             }
+            .searchable(text: $searchableText, prompt: "Search Recipes....")
         }
     }
 }
