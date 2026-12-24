@@ -31,6 +31,10 @@ struct AddRecipeView: View {
                     TextField("Recipe Title", text: $title)
                 }
                 
+                Section("Photo") {
+                    // TODO: Add a photo section to the Add Recipe form with a picker button and a preview.
+                }
+                
                 Section("Category") {
                     Picker("Category", selection: $category) {
                         ForEach(categories, id: \.self) { cat in
@@ -89,6 +93,7 @@ struct AddRecipeView: View {
                         Spacer()
                         
                         Button {
+                            // TODO: Store the chosen photo's data in the recipe on Save.
                             let newIngredient = Ingrediants(name: ingrediantName, quanity: ingrediantQuanity, unit: ingrediantUnit)
                             ingrediants.append(newIngredient)
                             

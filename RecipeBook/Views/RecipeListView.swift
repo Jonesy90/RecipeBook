@@ -17,6 +17,8 @@ struct RecipeListView: View {
     
     var body: some View {
         NavigationStack {
+            // TODO: Show a thumbnail in each list row, with a placeholder icon when there's no photo.
+            // TODO: Build the thumbnail as a **reusable view** you can use in more than one place
             List {
                 ForEach(recipes) { recipe in
                     NavigationLink(value: recipe) {
