@@ -41,7 +41,11 @@ struct AddRecipeView: View {
                 }
                 
                 Section("Steps") {
-                    //TODO: Setup as a multi-line Textfield.
+                    /// TODO: Add numbered bullet points to the steps TextEditor.
+                    /// Every time the user presses return, a new line with the number is applied.
+                    TextEditor(text: $steps)
+                        .frame(minHeight: 160)
+                        .frame(maxWidth: .infinity)
                 }
                 
                 Section("Ingrediants") {
