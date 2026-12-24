@@ -44,15 +44,19 @@ struct AddRecipeView: View {
                         recipeImage?
                             .resizable()
                             .scaledToFit()
+                            .frame(width: 200, height: 200)
                     }
                         .onChange(of: recipePhotoItem) {
                             Task {
+                                /// Convert the photo selected to a Data type for persistance.
                                 if let data = try? await recipePhotoItem?.loadTransferable(type: Data.self) {
                                     recipeData = data
+                                    /// Convert the Data into a UIImage so it can be viewed on the screen.
                                     if let uiImage = UIImage(data: data) {
                                         recipeImage = Image(uiImage: uiImage)
                                     }
                                 } else {
+                                    // TODO: Handle the failure in a better way.
                                     print("Failed ot load image data.")
                                 }
                             }
