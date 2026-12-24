@@ -5,6 +5,8 @@
 //  Created by Michael Jones on 09/12/2026.
 //
 
+// TODO: An optional challenge: once that works, you could add an Edit button that switches between reading and editing, using a Boolean @State. That stops accidental changes while someone is cooking. Editing ingredients can come later, as they're a relationship and take a bit more thought.
+
 import SwiftUI
 import SwiftData
 
