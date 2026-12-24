@@ -26,11 +26,20 @@ struct RecipeDetailView: View {
             /// 1. Unwarps the Data? into photoData.
             /// 2. Converts the Data into UImage.
             /// 3. Converts UIImage into Image and displays the image.
-            if let photoData = recipe.photo, let uiImage = UIImage(data: photoData) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFit()
+            VStack(alignment: .center) {
+                if let photoData = recipe.photo, let uiImage = UIImage(data: photoData) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 300, height: 300)
+                } else {
+                    Image(systemName: "fork.knife")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 300, height: 300)
+                }
             }
+            .padding()
             
             Section("Ingredients") {
                 ForEach(recipe.ingediants) { ingrediant in
