@@ -16,9 +16,9 @@ struct RecipeDetailView: View {
     var body: some View {
         List {
             Section("Category") {
-                Picker(recipe.category, selection: $recipe.category) {
-                    ForEach(categories, id: \.self) { cat in
-                        Text(cat).tag(cat)
+                Picker(recipe.category.rawValue, selection: $recipe.category) {
+                    ForEach(Categories.allCases, id: \.self) { category in
+                        Text(category.rawValue)
                     }
                 }
             }
