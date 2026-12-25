@@ -18,7 +18,7 @@ struct AddRecipeView: View {
     var photo: Data?
     
     @State private var title = String()
-    @State private var category = String()
+    @State private var selectedCategory: Categories = .all
     @State private var steps = String()
     @State private var recipePhotoItem: PhotosPickerItem?
     @State private var recipeData: Data?
@@ -64,12 +64,11 @@ struct AddRecipeView: View {
                 }
                 
                 Section("Category") {
-                    Picker("Category", selection: $category) {
-                        ForEach(categories, id: \.self) { cat in
-                            Text(cat).tag(cat)
+                    Picker("Select Category", selection: $selectedCategory) {
+                        ForEach(Categories.allCases, id: \.self) { category in
+                            Text(category.rawValue)
                         }
                     }
-                    
                 }
                 
                 Section("Steps") {
@@ -142,7 +141,7 @@ struct AddRecipeView: View {
                         // TODO: Store the chosen photo's data in the recipe on Save.
                         let newRecipe = Recipe(
                             title: title,
-                            category: category,
+                            category: selectedCategory,
                             steps: steps,
                             createdAt: Date.now,
                             photo: recipeData,
