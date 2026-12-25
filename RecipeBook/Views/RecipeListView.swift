@@ -31,14 +31,14 @@ struct RecipeThumbnailImageView: View {
 }
 
 struct RecipeListView: View {
-    // TODO: Add a search bar that filters by title as you type
     // TODO: Add a category filter (including an "All" option)
     // TODO: Move your category list into **one shared place**, since it's now used in two places
     
     @Environment(\.modelContext) var modelContext
     
-    @State var isShowingAddNewRecipeForm = false
+    @State private var isShowingAddNewRecipeForm = false
     @State private var searchableText = ""
+    @State private var filteredCategory = Categories.all
     
     @Query(sort: \Recipe.createdAt, order: .forward) private var recipes: [Recipe]
     
@@ -73,10 +73,12 @@ struct RecipeListView: View {
                 AddRecipeView()
             })
             .toolbar {
-                Button {
-                    isShowingAddNewRecipeForm.toggle()
-                } label: {
-                    Label("Add Recipe", systemImage: "plus")
+                ToolbarItem {
+                    Button {
+                        isShowingAddNewRecipeForm.toggle()
+                    } label: {
+                        Label("Add Recipe", systemImage: "plus")
+                    }
                 }
             }
             .searchable(text: $searchableText, prompt: "Search Recipes....")
