@@ -7,4 +7,6 @@
 
 import Foundation
 
-var categories = ["Breakfast", "Lunch", "Dinner", "Snack"]
+enum Categories: String, Codable, CaseIterable {
+    case all, breakfast, lunch, dinner, snack
+}
