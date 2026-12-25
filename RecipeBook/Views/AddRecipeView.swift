@@ -13,6 +13,11 @@ struct AddRecipeView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
     
+    /// In Swift Collections, a "predicate" is a closure. It provides logic that determine whether an item should be included in the filtered result.
+    let categoryPredicate: (Categories) -> Bool = {
+        $0 != .all
+    }
+    
     var foodCategories = [String]()
     
     var photo: Data?
@@ -20,9 +25,9 @@ struct AddRecipeView: View {
     @State private var title = String()
     @State private var selectedCategory: Categories = .all
     @State private var steps = String()
-    @State private var recipePhotoItem: PhotosPickerItem?
-    @State private var recipeData: Data?
-    @State private var recipeImage: Image?
+    @State private var recipePhotoItem: PhotosPickerItem? // A reference to the photo selected by the user, it is later then converted to Data and then to Image.
+    @State private var recipeData: Data? // Created so it can be saved in persistance.
+    @State private var recipeImage: Image? // Created so it can be viewed.
     
     @State private var ingrediantName = String()
     @State private var ingrediantQuanity = Double()
@@ -40,7 +45,7 @@ struct AddRecipeView: View {
                 Section("Photo") {
                     // TODO: Add a photo section to the Add Recipe form with a picker button and a preview.
                     VStack {
-                        PhotosPicker("Recipe Photo", selection: $recipePhotoItem, matching: .images)
+                        PhotosPicker("Add Photo", selection: $recipePhotoItem, matching: .images)
                         recipeImage?
                             .resizable()
                             .scaledToFit()
@@ -65,7 +70,7 @@ struct AddRecipeView: View {
                 
                 Section("Category") {
                     Picker("Select Category", selection: $selectedCategory) {
-                        ForEach(Categories.allCases, id: \.self) { category in
+                        ForEach(Categories.allCases.filter(categoryPredicate), id: \.self) { category in
                             Text(category.rawValue)
                         }
                     }
