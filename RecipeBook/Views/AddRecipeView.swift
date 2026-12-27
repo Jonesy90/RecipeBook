@@ -164,10 +164,10 @@ struct AddRecipeView: View {
                     }
                     .disabled(title.isEmpty)
                 }
-                
-                ToolbarItem(placement: .navigation) {
-                    EditButton()
-                }
+//                
+//                ToolbarItem(placement: .navigation) {
+//                    EditButton()
+//                }
                 
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .cancel) {
