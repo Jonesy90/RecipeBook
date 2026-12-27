@@ -9,6 +9,7 @@ import SwiftUI
 import SwiftData
 import PhotosUI
 
+
 struct AddRecipeView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
@@ -25,9 +26,10 @@ struct AddRecipeView: View {
     @State private var title = String()
     @State private var selectedCategory: Categories = .all
     @State private var steps = String()
-    @State private var recipePhotoItem: PhotosPickerItem? // A reference to the photo selected by the user, it is later then converted to Data and then to Image.
-    @State private var recipeData: Data? // Created so it can be saved in persistance.
-    @State private var recipeImage: Image? // Created so it can be viewed.
+    
+    @State private var newImage: PhotosPickerItem? /// A reference to the photo selected by the user, it is later then converted to Data and then to Image.
+    @State private var imageData: Data? /// Created so it can be saved in persistance.
+    @State private var recipeImage: Image? /// Created so it can be viewed.
     
     @State private var ingrediantName = String()
     @State private var ingrediantQuanity = Double()
@@ -43,26 +45,30 @@ struct AddRecipeView: View {
                 }
                 
                 Section("Photo") {
-                    // TODO: Add a photo section to the Add Recipe form with a picker button and a preview.
-                    VStack {
-                        PhotosPicker("Add Photo", selection: $recipePhotoItem, matching: .images)
-                        recipeImage?
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 200, height: 200)
+                    /// Within this section there is a PhotoPicker that is connected to a property called 'newImage' which is of type 'PhotoPickerItem'.
+                    PhotosPicker(selection: $newImage) {
+                        /// Checks to see if the property 'imageData' contains something.
+                        /// If 'imageData' does contains something, we create a temporary UIImage property called 'uiImage'.
+                        if let imageData, let uiImage = UIImage(data: imageData) {
+                            /// Take whatever is within the 'uiImage' property and create a Image and then display that image.
+                            Image(uiImage: uiImage)
+                                .resizable()
+                                .scaledToFit()
+                        } else {
+                            /// If there isn't any data in the 'imageData' property. Default to a system image.
+                            Image(systemName: "photo.badge.plus.fill")
+                                .font(.largeTitle)
+                                .frame(height: 250)
+                                .frame(maxWidth: .infinity)
+                        }
                     }
-                    .onChange(of: recipePhotoItem) {
+                    .onChange(of: newImage) {
+                        guard let newImage else { return }
                         Task {
-                            /// Convert the photo selected to a Data type for persistance.
-                            if let data = try? await recipePhotoItem?.loadTransferable(type: Data.self) {
-                                recipeData = data
-                                /// Convert the Data into a UIImage so it can be viewed on the screen.
-                                if let uiImage = UIImage(data: data) {
-                                    recipeImage = Image(uiImage: uiImage)
-                                }
-                            } else {
-                                // TODO: Handle the failure in a better way.
-                                print("Failed ot load image data.")
+                            do {
+                                imageData = try await newImage.loadTransferable(type: Data.self)
+                            } catch {
+                                print("Failed to load image: \(error.localizedDescription)")
                             }
                         }
                     }
@@ -149,7 +155,7 @@ struct AddRecipeView: View {
                             category: selectedCategory,
                             steps: steps,
                             createdAt: Date.now,
-                            photo: recipeData,
+                            photo: imageData,
                             ingrediants: ingrediants
                         )
                         modelContext.insert(newRecipe)
