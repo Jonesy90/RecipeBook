@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum Categories: String, Codable, CaseIterable {
+enum Categories: String, Codable, CaseIterable, Identifiable {
     case breakfast, lunch, dinner, snack
     var id: String { rawValue }
     var displayName: String { rawValue.uppercased() }
