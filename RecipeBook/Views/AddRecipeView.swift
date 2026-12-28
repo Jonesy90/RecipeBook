@@ -70,9 +70,12 @@ struct AddRecipeView: View {
                 }
                 
                 Section("Category") {
-                    Picker("Select Category", selection: $selectedCategory) {
-                        ForEach(Categories.allCases, id: \.id) { category in
-                            Text(category.displayName)
+                    /// When a Picker is bound to a non-string value (like your optional Categories?), each row needs an explicit .tag(...) so the picker knows which value to assign.
+                    Picker(selectedCategory?.rawValue ?? "Select Category", selection: $selectedCategory) {
+                        Text("Select Category").tag(nil as Categories?)
+                        ForEach(Categories.allCases) { category in
+                            /// Without .tag, the picker can’t map the selected row back to a value of type Categories?, so selectedCategory won’t update.
+                            Text(category.rawValue).tag(category as Categories?)
                         }
                     }
                 }
