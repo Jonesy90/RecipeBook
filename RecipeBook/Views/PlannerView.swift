@@ -18,6 +18,15 @@ struct PlannerView: View {
     let daysAsString = [
         "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
     ]
+    
+    private func daysMeal(dayNumber: Int) -> PlannedMeal? {
+        // TODO: A helper function that takes a day number and returns an optional PlannedMeal, using first(where:) on the query results.
+        
+        let plannedMeal = PlannedMeal(dayNumber: dayNumber)
+        
+        return plannedMeal
+        
+    }
 
     var body: some View {
         NavigationStack {
