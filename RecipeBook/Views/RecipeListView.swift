@@ -38,18 +38,31 @@ struct RecipeListView: View {
     
     @State private var isShowingAddNewRecipeForm = false
     @State private var searchableText = ""
-    @State private var filteredCategory: Categories? = nil
+    @State private var selectedCategory: Categories? = nil
     
     @Query(sort: \Recipe.createdAt, order: .forward) private var recipes: [Recipe]
+    
+    /// Computed property that re-evaluates whenever any of the inputs it depends on changes (e.g., searchableText, selectedCategory and Recipes).
+    private var filteredRecipes: [Recipe] {
+        /// 1. Normalise the search text by trimming any spaces (leading and trailing).
+        let query = searchableText.trimmingCharacters(in: .whitespaces)
+        
+        /// 2. Filter the full list using two conditions.
+        return recipes.filter { recipe in
+            /// a. Search Match: Either no search text or the title contains the text in the query.
+            let matchesSearch = query.isEmpty || recipe.title.localizedStandardContains(query)
+            /// b. Category Match: Either no category selected or the recipe category matches selected one (selectedCategory).
+            let matchesCategory = selectedCategory == nil || recipe.category == selectedCategory
+            
+            /// 3. Only include recipes that satisfy both conditions.
+            return matchesSearch && matchesCategory
+        }
+    }
     
     var body: some View {
         NavigationStack {
             List {
-                /// Filter applied to the recipes dataset.
-                /// Is applied when searchableText is empty or contains whats in the searchableText property.
-                ForEach(recipes.filter { recipe in
-                    searchableText.isEmpty || recipe.title.localizedStandardContains(searchableText) && recipe.category == filteredCategory
-                }) { recipe in
+                ForEach(filteredRecipes, id: \.self) { recipe in
                     NavigationLink(value: recipe) {
                         HStack {
                             RecipeThumbnailImageView(photo: recipe.photo)
@@ -74,20 +87,20 @@ struct RecipeListView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
                         Button {
-                            
+                            selectedCategory = nil
                         } label: {
-                            Label("All Categories", systemImage: filteredCategory == nil ? "checkmark": "line.3.horizontal.decrease.circle")
+                            Label("All Categories", systemImage: selectedCategory == nil ? "checkmark": "line.3.horizontal.decrease.circle")
                         }
                         
                         ForEach(Categories.allCases, id: \.id) { category in
                             Button {
-                                filteredCategory = category
+                                selectedCategory = category
                             } label: {
-                                Label(category.displayName, systemImage: filteredCategory == nil ? "checkmark" : "circle")
+                                Label(category.displayName, systemImage: selectedCategory == category ? "checkmark" : "circle")
                             }
                         }
                     } label: {
-                        Label(filteredCategory?.displayName ?? "Filter", systemImage: "line.3.horizontal.decrease.circle")
+                        Label(selectedCategory?.displayName ?? "Filter", systemImage: "line.3.horizontal.decrease.circle")
                     }
                     .menuActionDismissBehavior(.automatic)
                 }
