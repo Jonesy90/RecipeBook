@@ -14,7 +14,7 @@ import SwiftData
 class PlannedMeal {
     var id = UUID()
     var dayNumber = 0 // 0 = Monday
-    @Relationship(deleteRule: .nullify) var recipe: Recipe?
+    @Relationship(deleteRule: .nullify, inverse: \Recipe.self) var recipe: Recipe?
     
     init(id: UUID = UUID(), dayNumber: Int, recipe: Recipe? = nil) {
         self.id = id
