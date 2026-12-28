@@ -9,10 +9,25 @@
 // TODO: Tapping a row lets the user pick a recipe or clear the day
 
 import SwiftUI
+import SwiftData
 
 struct PlannerView: View {
+    @Environment(\.modelContext) var modelContext
+    @Query private var planner: [PlannedMeal]
+    
+    let daysAsString = [
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+    ]
+
     var body: some View {
-        Text("PlannerView")
+        NavigationStack {
+            List {
+                ForEach(0..<6, id: \.self) { day in
+                    Text("\(day)")
+                }
+            }
+            .navigationTitle("Planned Meals")
+        }
     }
 }
 
