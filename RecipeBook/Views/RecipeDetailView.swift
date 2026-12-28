@@ -16,6 +16,9 @@ struct RecipeDetailView: View {
     var body: some View {
         List {
             Section("Category") {
+                if let categoryName = recipe.category?.rawValue {
+                    Text(categoryName)
+                }
 //                Picker(recipe.category.rawValue, selection: $recipe.category) {
 //                    ForEach(Categories.allCases, id: \.self) { category in
 //                        Text(category.rawValue)
