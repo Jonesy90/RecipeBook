@@ -14,17 +14,12 @@ struct AddRecipeView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
     
-    /// In Swift Collections, a "predicate" is a closure. It provides logic that determine whether an item should be included in the filtered result.
-    let categoryPredicate: (Categories) -> Bool = {
-        $0 != .all
-    }
-    
     var foodCategories = [String]()
     
     var photo: Data?
     
     @State private var title = String()
-    @State private var selectedCategory: Categories = .all
+    @State private var selectedCategory: Categories? = nil
     @State private var steps = String()
     
     @State private var newImage: PhotosPickerItem? /// A reference to the photo selected by the user, it is later then converted to Data and then to Image.
@@ -76,8 +71,8 @@ struct AddRecipeView: View {
                 
                 Section("Category") {
                     Picker("Select Category", selection: $selectedCategory) {
-                        ForEach(Categories.allCases.filter(categoryPredicate), id: \.self) { category in
-                            Text(category.rawValue)
+                        ForEach(Categories.allCases, id: \.id) { category in
+                            Text(category.displayName)
                         }
                     }
                 }
