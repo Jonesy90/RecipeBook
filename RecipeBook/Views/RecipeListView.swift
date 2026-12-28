@@ -62,7 +62,7 @@ struct RecipeListView: View {
     var body: some View {
         NavigationStack {
             List {
-                ForEach(filteredRecipes, id: \.self) { recipe in
+                ForEach(filteredRecipes) { recipe in
                     NavigationLink(value: recipe) {
                         HStack {
                             RecipeThumbnailImageView(photo: recipe.photo)
@@ -92,15 +92,15 @@ struct RecipeListView: View {
                             Label("All Categories", systemImage: selectedCategory == nil ? "checkmark": "line.3.horizontal.decrease.circle")
                         }
                         
-                        ForEach(Categories.allCases, id: \.id) { category in
+                        ForEach(Categories.allCases, id: \.self) { category in
                             Button {
                                 selectedCategory = category
                             } label: {
-                                Label(category.displayName, systemImage: selectedCategory == category ? "checkmark" : "circle")
+                                Label(category.rawValue, systemImage: selectedCategory == category ? "checkmark" : "circle")
                             }
                         }
                     } label: {
-                        Label(selectedCategory?.displayName ?? "Filter", systemImage: "line.3.horizontal.decrease.circle")
+                        Label(selectedCategory?.rawValue ?? "Filter", systemImage: "line.3.horizontal.decrease.circle")
                     }
                     .menuActionDismissBehavior(.automatic)
                 }
