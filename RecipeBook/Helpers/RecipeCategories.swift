@@ -8,5 +8,7 @@
 import Foundation
 
 enum Categories: String, Codable, CaseIterable {
-    case all, breakfast, lunch, dinner, snack
+    case breakfast, lunch, dinner, snack
+    var id: String { rawValue }
+    var displayName: String { rawValue.uppercased() }
 }
