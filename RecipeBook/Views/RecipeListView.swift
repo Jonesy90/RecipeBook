@@ -73,7 +73,7 @@ struct RecipeListView: View {
                 }
                 .onDelete { indexSet in
                     for index in indexSet {
-                        let recipe = recipes[index]
+                        let recipe = filteredRecipes[index]
                         modelContext.delete(recipe)
                     }
                 }
