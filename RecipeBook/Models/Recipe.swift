@@ -9,7 +9,8 @@ import Foundation
 import SwiftData
 
 @Model
-class Recipe {
+class Recipe: Identifiable {
+    var id = UUID()
     var title: String
     var category: Categories?
     var steps: String
