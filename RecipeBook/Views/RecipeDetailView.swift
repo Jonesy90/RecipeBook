@@ -16,11 +16,11 @@ struct RecipeDetailView: View {
     var body: some View {
         List {
             Section("Category") {
-                Picker(recipe.category.rawValue, selection: $recipe.category) {
-                    ForEach(Categories.allCases, id: \.self) { category in
-                        Text(category.rawValue)
-                    }
-                }
+//                Picker(recipe.category.rawValue, selection: $recipe.category) {
+//                    ForEach(Categories.allCases, id: \.self) { category in
+//                        Text(category.rawValue)
+//                    }
+//                }
             }
             
             /// 1. Unwarps the Data? into photoData.
