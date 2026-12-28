@@ -38,7 +38,7 @@ struct RecipeListView: View {
     
     @State private var isShowingAddNewRecipeForm = false
     @State private var searchableText = ""
-    @State private var filteredCategory = Categories.all
+    @State private var filteredCategory: Categories? = nil
     
     @Query(sort: \Recipe.createdAt, order: .forward) private var recipes: [Recipe]
     
@@ -48,7 +48,7 @@ struct RecipeListView: View {
                 /// Filter applied to the recipes dataset.
                 /// Is applied when searchableText is empty or contains whats in the searchableText property.
                 ForEach(recipes.filter { recipe in
-                    searchableText.isEmpty || recipe.title.localizedStandardContains(searchableText)
+                    searchableText.isEmpty || recipe.title.localizedStandardContains(searchableText) && recipe.category == filteredCategory
                 }) { recipe in
                     NavigationLink(value: recipe) {
                         HStack {
@@ -69,18 +69,37 @@ struct RecipeListView: View {
             .navigationDestination(for: Recipe.self) { recipe in
                 RecipeDetailView(recipe: recipe)
             }
-            .sheet(isPresented: $isShowingAddNewRecipeForm, content: {
-                AddRecipeView()
-            })
-            .toolbar {
-                ToolbarItem {
+            .sheet(isPresented: $isShowingAddNewRecipeForm, content: { AddRecipeView() })
+            .toolbar(content: {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Button {
+                            
+                        } label: {
+                            Label("All Categories", systemImage: filteredCategory == nil ? "checkmark": "line.3.horizontal.decrease.circle")
+                        }
+                        
+                        ForEach(Categories.allCases, id: \.id) { category in
+                            Button {
+                                filteredCategory = category
+                            } label: {
+                                Label(category.displayName, systemImage: filteredCategory == nil ? "checkmark" : "circle")
+                            }
+                        }
+                    } label: {
+                        Label(filteredCategory?.displayName ?? "Filter", systemImage: "line.3.horizontal.decrease.circle")
+                    }
+                    .menuActionDismissBehavior(.automatic)
+                }
+                
+                ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         isShowingAddNewRecipeForm.toggle()
                     } label: {
                         Label("Add Recipe", systemImage: "plus")
                     }
                 }
-            }
+            })
             .searchable(text: $searchableText, prompt: "Search Recipes....")
         }
     }
