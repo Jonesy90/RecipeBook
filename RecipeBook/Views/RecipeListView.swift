@@ -92,15 +92,15 @@ struct RecipeListView: View {
                             Label("All Categories", systemImage: selectedCategory == nil ? "checkmark": "line.3.horizontal.decrease.circle")
                         }
                         
-                        ForEach(Categories.allCases, id: \.self) { category in
+                        ForEach(Categories.allCases, id: \.id) { category in
                             Button {
                                 selectedCategory = category
                             } label: {
-                                Label(category.rawValue, systemImage: selectedCategory == category ? "checkmark" : "circle")
+                                Label(category.displayName, systemImage: selectedCategory == category ? "checkmark" : "circle")
                             }
                         }
                     } label: {
-                        Label(selectedCategory?.rawValue ?? "Filter", systemImage: "line.3.horizontal.decrease.circle")
+                        Label(selectedCategory?.displayName ?? "Filter", systemImage: "line.3.horizontal.decrease.circle")
                     }
                     .menuActionDismissBehavior(.automatic)
                 }
