@@ -8,17 +8,23 @@
 import Foundation
 import SwiftData
 
-// TODO: Create the `PlannedMeal` model (day number plus optional recipe) and register it with the container
+enum Weekday: Int, CaseIterable {
+    case monday = 0, tuesday, wednesday, thursday, friday, saturday, sunday
+}
 
 @Model
 class PlannedMeal {
     var id = UUID()
-    var day = 0 // 0 = Monday
+    private var rawDay: Int = Weekday.monday.rawValue
+    var day: Weekday {
+        get { Weekday(rawValue: rawDay)! }
+        set { rawDay = newValue.rawValue }
+    }
     @Relationship(deleteRule: .nullify, inverse: \Recipe.self) var recipe: Recipe?
     
-    init(id: UUID = UUID(), dayNumber: Int, recipe: Recipe? = nil) {
+    init(id: UUID = UUID(), day: Weekday, recipe: Recipe? = nil) {
         self.id = id
-        self.day = dayNumber
+        self.rawDay = day.rawValue
         self.recipe = recipe
     }
 }
