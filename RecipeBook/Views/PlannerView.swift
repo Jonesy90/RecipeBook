@@ -23,6 +23,7 @@ struct PlannerView: View {
     /// - Parameter day: An Int parameter which corresponds to the index for Monday to Sunday.
     /// - Returns: A property of PlannedMeal (optional).
     private func meal(for day: Int) -> PlannedMeal? {
+        /// Scans the meals array and finds the first element where the day property is equal to the input day.
         return meals.first(where: { $0.day == day })
     }
 
