@@ -11,6 +11,7 @@ import SwiftData
 
 struct PlannerView: View {
     @Environment(\.modelContext) var modelContext
+    
     @Query private var meals: [PlannedMeal]
     @Query(sort: \Recipe.title, order: .forward) private var recipes: [Recipe]
     
@@ -25,11 +26,34 @@ struct PlannerView: View {
         /// Scans the meals array and finds the first element where the day property is equal to the input day.
         return meals.first(where: { $0.day.rawValue == day })
     }
-
+    
+    /// Takes the recipe passed in and checks if a meal exists for that day. If so, it will replace the Recipe with a new one otherwise a new PlannedMeal will be created and added to the modelContext.
+    /// - Parameters:
+    ///   - recipe: A Recipe type.
+    ///   - day: Day of the week.
+    private func assign(for recipe: Recipe, on day: Int) {
+        if let exisitingMeal = meal(for: day) {
+            exisitingMeal.recipe = recipe
+        } else {
+            guard let weekday = Weekday(rawValue: day) else {
+                /// Handles error or assert during development.
+                assertionFailure("Invalid Day: \(day)")
+                return
+            }
+            
+            let newPlannedMeal = PlannedMeal(day: weekday, recipe: recipe)
+            modelContext.insert(newPlannedMeal)
+        }
+    }
+    
+    private func clear() {
+        // TODO: Write a clear function. It takes a day number. If there's a meal for that day, delete it with modelContext.delete. Setting its recipe to nil would also work, but deleting leaves no empty records behind.
+    }
+    
     var body: some View {
         NavigationStack {
             List {
-                ForEach(0..<6, id: \.self) { day in
+                ForEach(0..<7, id: \.self) { day in
                     HStack {
                         Text("\(daysAsString[day])")
                         Spacer()
