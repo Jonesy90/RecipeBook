@@ -13,26 +13,27 @@ import SwiftData
 
 struct PlannerView: View {
     @Environment(\.modelContext) var modelContext
-    @Query private var planner: [PlannedMeal]
+    @Query private var meals: [PlannedMeal]
     
     let daysAsString = [
         "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
     ]
     
-    private func daysMeal(dayNumber: Int) -> PlannedMeal? {
+    private func meal(for day: Int) -> PlannedMeal? {
         // TODO: A helper function that takes a day number and returns an optional PlannedMeal, using first(where:) on the query results.
-        
-        let plannedMeal = PlannedMeal(dayNumber: dayNumber)
-        
-        return plannedMeal
-        
+        return meals.first(where: { $0.day == day })
     }
 
     var body: some View {
         NavigationStack {
             List {
                 ForEach(0..<6, id: \.self) { day in
-                    Text("\(day)")
+                    HStack {
+                        Text("\(daysAsString[day])")
+                        Spacer()
+                        Text(meal(for: day)?.recipe?.title ?? "Choose...")
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
             .navigationTitle("Planned Meals")
