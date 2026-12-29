@@ -25,6 +25,7 @@ class Recipe: Identifiable {
     /// A property wrapped from SwiftData that marks the variable as a relationship with another model. It tells SwiftData that this property connects to one or more other model objects.
     /// The 'cascade' parameter specifies that if the parent object (in this case it is Recipe), all related Ingrediants objects in this relationship will also be deleted automatically.
     @Relationship(deleteRule: .cascade) var ingediants: [Ingrediants] = []
+    @Relationship(deleteRule: .nullify, inverse: \PlannedMeal.recipe) var plannedMeal: [PlannedMeal] = []
     
     init(title: String, category: Categories? = nil, steps: String, createdAt: Date, photo: Data? = nil, ingrediants: [Ingrediants]) {
         self.title = title

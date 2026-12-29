@@ -5,7 +5,7 @@ import SwiftData
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .modelContainer(for: [Recipe.self, Ingrediants.self])
+                .modelContainer(for: [Recipe.self, Ingrediants.self, PlannedMeal.self])
         }
     }
 }
