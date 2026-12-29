@@ -20,7 +20,7 @@ class PlannedMeal {
         get { Weekday(rawValue: rawDay)! }
         set { rawDay = newValue.rawValue }
     }
-    @Relationship(deleteRule: .nullify, inverse: \Recipe.self) var recipe: Recipe?
+    var recipe: Recipe?
     
     init(id: UUID = UUID(), day: Weekday, recipe: Recipe? = nil) {
         self.id = id
