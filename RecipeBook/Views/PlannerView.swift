@@ -46,19 +46,37 @@ struct PlannerView: View {
         }
     }
     
-    private func clear() {
+    private func clear(for recipe: Recipe, on day: Int) {
         // TODO: Write a clear function. It takes a day number. If there's a meal for that day, delete it with modelContext.delete. Setting its recipe to nil would also work, but deleting leaves no empty records behind.
+        if let deleteMeal = meal(for: day) {
+            modelContext.delete(deleteMeal)
+        }
     }
     
     var body: some View {
         NavigationStack {
             List {
                 ForEach(0..<7, id: \.self) { day in
-                    HStack {
-                        Text("\(daysAsString[day])")
-                        Spacer()
-                        Text(meal(for: day)?.recipe?.title ?? "Choose...")
-                            .foregroundStyle(.secondary)
+                    Menu {
+                        ForEach(recipes, id: \.id) { recipe in
+                            Button(String(recipe.title)) {
+                                assign(for: recipe, on: day)
+                            }
+                            
+                            Divider()
+                            
+                            Button(role: .destructive) {
+                                clear(for: recipe, on: day)
+                            }
+                        }
+                        
+                    } label: {
+                        HStack {
+                            Text("\(daysAsString[day])")
+                            Spacer()
+                            Text(meal(for: day)?.recipe?.title ?? "Choose...")
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }
