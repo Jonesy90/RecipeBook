@@ -19,8 +19,10 @@ struct PlannerView: View {
         "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
     ]
     
+    /// Looks up and returns the first PlannedMeal in the meals array that matches the given day index. If no meal is planned for that day, it returns nil.
+    /// - Parameter day: An Int parameter which corresponds to the index for Monday to Sunday.
+    /// - Returns: A property of PlannedMeal (optional).
     private func meal(for day: Int) -> PlannedMeal? {
-        // TODO: A helper function that takes a day number and returns an optional PlannedMeal, using first(where:) on the query results.
         return meals.first(where: { $0.day == day })
     }
 
